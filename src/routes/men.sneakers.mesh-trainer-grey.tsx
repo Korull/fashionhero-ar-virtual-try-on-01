@@ -6,7 +6,25 @@ import detail2 from "@/assets/sneaker-6-detail-2.jpg";
 import detail3 from "@/assets/sneaker-6-detail-3.jpg";
 import lifestyle from "@/assets/sneaker-6-lifestyle.jpg";
 
-const product = {
+interface ProductColor {
+  name: string;
+  hex: string;
+}
+
+interface Product {
+  id: string;
+  name: string;
+  shop: string;
+  category: string;
+  price: number;
+  currency: string;
+  colors: ProductColor[];
+  sizes: string[];
+  description: string;
+  details: string[];
+}
+
+const product: Product = {
   id: "runner-06",
   name: "Mesh Trainer Grey",
   shop: "Foss Athletic",
@@ -27,7 +45,7 @@ const product = {
     "Removable cork-blend insole",
     "Made in Portugal",
   ],
-} as const;
+};
 
 const gallery = [
   { src: sneaker6, alt: "Mesh Trainer Grey — primary product shot" },
