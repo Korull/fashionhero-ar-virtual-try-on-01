@@ -267,8 +267,9 @@ function MenSneakers() {
           </div>
 
           <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 md:gap-y-14 lg:grid-cols-4">
-            {sneakers.map((s) => (
-              <article key={s.id} className="group cursor-pointer">
+            {sneakers.map((s) => {
+              const cardInner = (
+              <article className="group cursor-pointer">
                 <div className="relative aspect-square w-full overflow-hidden bg-muted">
                   {s.isNew && (
                     <span className="absolute top-3 left-3 z-10 bg-background px-2 py-1 text-[10px] tracking-[0.25em] uppercase">
@@ -314,7 +315,15 @@ function MenSneakers() {
                   </div>
                 </div>
               </article>
-            ))}
+              );
+              return s.id === "runner-06" ? (
+                <Link key={s.id} to="/men/sneakers/mesh-trainer-grey" className="block">
+                  {cardInner}
+                </Link>
+              ) : (
+                <div key={s.id}>{cardInner}</div>
+              );
+            })}
           </div>
         </section>
 
