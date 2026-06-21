@@ -315,7 +315,15 @@ function MenSneakers() {
                   </div>
                 </div>
               </article>
-            ))}
+              );
+              return s.id === "runner-06" ? (
+                <Link key={s.id} to="/men/sneakers/mesh-trainer-grey" className="block">
+                  {cardInner}
+                </Link>
+              ) : (
+                <div key={s.id}>{cardInner}</div>
+              );
+            })}
           </div>
         </section>
 
