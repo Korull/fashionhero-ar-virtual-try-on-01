@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as MenSneakersRouteImport } from './routes/men.sneakers'
 import { Route as MenPantsRouteImport } from './routes/men.pants'
 import { Route as MenSneakersMeshTrainerGreyRouteImport } from './routes/men.sneakers_.mesh-trainer-grey'
+import { Route as MenPantsSelvedgeStraightIndigoRouteImport } from './routes/men.pants_.selvedge-straight-indigo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,17 +36,25 @@ const MenSneakersMeshTrainerGreyRoute =
     path: '/men/sneakers/mesh-trainer-grey',
     getParentRoute: () => rootRouteImport,
   } as any)
+const MenPantsSelvedgeStraightIndigoRoute =
+  MenPantsSelvedgeStraightIndigoRouteImport.update({
+    id: '/men/pants_/selvedge-straight-indigo',
+    path: '/men/pants/selvedge-straight-indigo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/men/pants': typeof MenPantsRoute
   '/men/sneakers': typeof MenSneakersRoute
+  '/men/pants/selvedge-straight-indigo': typeof MenPantsSelvedgeStraightIndigoRoute
   '/men/sneakers/mesh-trainer-grey': typeof MenSneakersMeshTrainerGreyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/men/pants': typeof MenPantsRoute
   '/men/sneakers': typeof MenSneakersRoute
+  '/men/pants/selvedge-straight-indigo': typeof MenPantsSelvedgeStraightIndigoRoute
   '/men/sneakers/mesh-trainer-grey': typeof MenSneakersMeshTrainerGreyRoute
 }
 export interface FileRoutesById {
@@ -53,6 +62,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/men/pants': typeof MenPantsRoute
   '/men/sneakers': typeof MenSneakersRoute
+  '/men/pants_/selvedge-straight-indigo': typeof MenPantsSelvedgeStraightIndigoRoute
   '/men/sneakers_/mesh-trainer-grey': typeof MenSneakersMeshTrainerGreyRoute
 }
 export interface FileRouteTypes {
@@ -61,14 +71,21 @@ export interface FileRouteTypes {
     | '/'
     | '/men/pants'
     | '/men/sneakers'
+    | '/men/pants/selvedge-straight-indigo'
     | '/men/sneakers/mesh-trainer-grey'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/men/pants' | '/men/sneakers' | '/men/sneakers/mesh-trainer-grey'
+  to:
+    | '/'
+    | '/men/pants'
+    | '/men/sneakers'
+    | '/men/pants/selvedge-straight-indigo'
+    | '/men/sneakers/mesh-trainer-grey'
   id:
     | '__root__'
     | '/'
     | '/men/pants'
     | '/men/sneakers'
+    | '/men/pants_/selvedge-straight-indigo'
     | '/men/sneakers_/mesh-trainer-grey'
   fileRoutesById: FileRoutesById
 }
@@ -76,6 +93,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MenPantsRoute: typeof MenPantsRoute
   MenSneakersRoute: typeof MenSneakersRoute
+  MenPantsSelvedgeStraightIndigoRoute: typeof MenPantsSelvedgeStraightIndigoRoute
   MenSneakersMeshTrainerGreyRoute: typeof MenSneakersMeshTrainerGreyRoute
 }
 
@@ -109,6 +127,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MenSneakersMeshTrainerGreyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/men/pants_/selvedge-straight-indigo': {
+      id: '/men/pants_/selvedge-straight-indigo'
+      path: '/men/pants/selvedge-straight-indigo'
+      fullPath: '/men/pants/selvedge-straight-indigo'
+      preLoaderRoute: typeof MenPantsSelvedgeStraightIndigoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -116,6 +141,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MenPantsRoute: MenPantsRoute,
   MenSneakersRoute: MenSneakersRoute,
+  MenPantsSelvedgeStraightIndigoRoute: MenPantsSelvedgeStraightIndigoRoute,
   MenSneakersMeshTrainerGreyRoute: MenSneakersMeshTrainerGreyRoute,
 }
 export const routeTree = rootRouteImport
