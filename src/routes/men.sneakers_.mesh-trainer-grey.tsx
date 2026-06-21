@@ -54,7 +54,7 @@ const gallery = [
   { src: detail3, alt: "Macro detail of the breathable knit upper" },
 ];
 
-export const Route = createFileRoute("/men/sneakers/mesh-trainer-grey")({
+export const Route = createFileRoute("/men/sneakers_/mesh-trainer-grey")({
   head: () => ({
     meta: [
       { title: "Mesh Trainer Grey by Foss Athletic — FashionHero" },
