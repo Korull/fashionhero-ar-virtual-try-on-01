@@ -4,6 +4,14 @@ import sneaker1 from "@/assets/sneaker-1.jpg";
 import sneaker2 from "@/assets/sneaker-2.jpg";
 import sneaker3 from "@/assets/sneaker-3.jpg";
 import sneaker4 from "@/assets/sneaker-4.jpg";
+import sneaker5 from "@/assets/sneaker-5.jpg";
+import sneaker6 from "@/assets/sneaker-6.jpg";
+import sneaker7 from "@/assets/sneaker-7.jpg";
+import sneaker8 from "@/assets/sneaker-8.jpg";
+import sneaker9 from "@/assets/sneaker-9.jpg";
+import sneaker10 from "@/assets/sneaker-10.jpg";
+import sneaker11 from "@/assets/sneaker-11.jpg";
+import sneaker12 from "@/assets/sneaker-12.jpg";
 
 export const Route = createFileRoute("/men/sneakers")({
   head: () => ({
@@ -82,6 +90,88 @@ const sneakers: Sneaker[] = [
     image: sneaker4,
     colors: ["#1f2a44", "#f5f3ee"],
     isNew: true,
+  },
+  {
+    id: "canvas-05",
+    name: "Canvas Low Olive",
+    shop: "Hemp & Co.",
+    category: "Court",
+    price: 329,
+    currency: "PLN",
+    image: sneaker5,
+    colors: ["#6b7a3a", "#f5f3ee"],
+  },
+  {
+    id: "runner-06",
+    name: "Mesh Trainer Grey",
+    shop: "Foss Athletic",
+    category: "Runner",
+    price: 579,
+    currency: "PLN",
+    image: sneaker6,
+    colors: ["#9a9a9a", "#f5f3ee"],
+  },
+  {
+    id: "court-07",
+    name: "High Court Cream",
+    shop: "Maison Lente",
+    category: "Court",
+    price: 689,
+    currency: "PLN",
+    image: sneaker7,
+    colors: ["#f0e8d8", "#b48a5e"],
+    isNew: true,
+  },
+  {
+    id: "court-08",
+    name: "Court Low Burgundy",
+    shop: "Atelier Norra",
+    category: "Court",
+    price: 519,
+    currency: "PLN",
+    image: sneaker8,
+    colors: ["#6b2330", "#1a1a1a"],
+  },
+  {
+    id: "retro-09",
+    name: "Heritage Runner Forest",
+    shop: "Studio Foss",
+    category: "Retro",
+    price: 599,
+    currency: "PLN",
+    image: sneaker9,
+    colors: ["#2a4a36", "#b48a5e"],
+  },
+  {
+    id: "knit-10",
+    name: "Cloud Knit Bone",
+    shop: "Form Studio",
+    category: "Knit",
+    price: 489,
+    currency: "PLN",
+    image: sneaker10,
+    colors: ["#f0e8d8", "#d8d4cc"],
+    isNew: true,
+  },
+  {
+    id: "retro-11",
+    name: "Deck Skate Stone",
+    shop: "Atelier Norra",
+    category: "Retro",
+    price: 419,
+    currency: "PLN",
+    image: sneaker11,
+    colors: ["#8b8175", "#f5f3ee"],
+  },
+  {
+    id: "court-12",
+    name: "Tennis Two-Tone",
+    shop: "Maison Lente",
+    category: "Court",
+    price: 549,
+    currency: "PLN",
+    image: sneaker12,
+    colors: ["#f5f3ee", "#1a1a1a"],
   },
 ];
 
