@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import heroFashion from "@/assets/hero-fashion.jpg";
 import heroStill from "@/assets/hero-still.jpg";
 
@@ -31,7 +31,7 @@ function Index() {
         </a>
         <nav className="hidden gap-8 text-sm tracking-wide uppercase md:flex">
           <a href="#women" className="transition-colors hover:text-accent">Women</a>
-          <a href="#men" className="transition-colors hover:text-accent">Men</a>
+          <Link to="/men/sneakers" className="transition-colors hover:text-accent">Men</Link>
           <a href="#new" className="transition-colors hover:text-accent">New In</a>
           <a href="#sale" className="transition-colors hover:text-accent">Sale</a>
         </nav>
