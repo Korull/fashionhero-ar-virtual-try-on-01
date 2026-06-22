@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ArComingSoonRouteImport } from './routes/ar-coming-soon'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MenSneakersRouteImport } from './routes/men.sneakers'
 import { Route as MenPantsRouteImport } from './routes/men.pants'
 import { Route as MenSneakersMeshTrainerGreyRouteImport } from './routes/men.sneakers_.mesh-trainer-grey'
 import { Route as MenPantsSelvedgeStraightIndigoRouteImport } from './routes/men.pants_.selvedge-straight-indigo'
 
+const ArComingSoonRoute = ArComingSoonRouteImport.update({
+  id: '/ar-coming-soon',
+  path: '/ar-coming-soon',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -45,6 +51,7 @@ const MenPantsSelvedgeStraightIndigoRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ar-coming-soon': typeof ArComingSoonRoute
   '/men/pants': typeof MenPantsRoute
   '/men/sneakers': typeof MenSneakersRoute
   '/men/pants/selvedge-straight-indigo': typeof MenPantsSelvedgeStraightIndigoRoute
@@ -52,6 +59,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ar-coming-soon': typeof ArComingSoonRoute
   '/men/pants': typeof MenPantsRoute
   '/men/sneakers': typeof MenSneakersRoute
   '/men/pants/selvedge-straight-indigo': typeof MenPantsSelvedgeStraightIndigoRoute
@@ -60,6 +68,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ar-coming-soon': typeof ArComingSoonRoute
   '/men/pants': typeof MenPantsRoute
   '/men/sneakers': typeof MenSneakersRoute
   '/men/pants_/selvedge-straight-indigo': typeof MenPantsSelvedgeStraightIndigoRoute
@@ -69,6 +78,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ar-coming-soon'
     | '/men/pants'
     | '/men/sneakers'
     | '/men/pants/selvedge-straight-indigo'
@@ -76,6 +86,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/ar-coming-soon'
     | '/men/pants'
     | '/men/sneakers'
     | '/men/pants/selvedge-straight-indigo'
@@ -83,6 +94,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/ar-coming-soon'
     | '/men/pants'
     | '/men/sneakers'
     | '/men/pants_/selvedge-straight-indigo'
@@ -91,6 +103,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArComingSoonRoute: typeof ArComingSoonRoute
   MenPantsRoute: typeof MenPantsRoute
   MenSneakersRoute: typeof MenSneakersRoute
   MenPantsSelvedgeStraightIndigoRoute: typeof MenPantsSelvedgeStraightIndigoRoute
@@ -99,6 +112,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/ar-coming-soon': {
+      id: '/ar-coming-soon'
+      path: '/ar-coming-soon'
+      fullPath: '/ar-coming-soon'
+      preLoaderRoute: typeof ArComingSoonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -139,6 +159,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArComingSoonRoute: ArComingSoonRoute,
   MenPantsRoute: MenPantsRoute,
   MenSneakersRoute: MenSneakersRoute,
   MenPantsSelvedgeStraightIndigoRoute: MenPantsSelvedgeStraightIndigoRoute,
