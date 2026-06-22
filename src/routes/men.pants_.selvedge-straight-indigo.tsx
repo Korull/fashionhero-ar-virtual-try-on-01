@@ -211,6 +211,59 @@ function ProductPage() {
             </fieldset>
 
             <div className="mt-8 flex flex-col gap-3">
+              <Link
+                to="/ar-coming-soon"
+                search={{
+                  source: "pdp",
+                  sku: product.id,
+                  brand: product.shop,
+                  size: size ?? undefined,
+                }}
+                onClick={() => {
+                  const payload = {
+                    event: "ar_button_click",
+                    properties: {
+                      sku: product.id,
+                      brand: product.shop,
+                      size_selected: size ?? null,
+                      device:
+                        typeof window !== "undefined" &&
+                        window.matchMedia("(max-width: 768px)").matches
+                          ? "mobile"
+                          : "desktop",
+                      source_session_id:
+                        typeof window !== "undefined"
+                          ? window.sessionStorage.getItem("fh_session_id") ??
+                            (() => {
+                              const id = `s_${Date.now()}_${Math.random()
+                                .toString(36)
+                                .slice(2, 8)}`;
+                              window.sessionStorage.setItem("fh_session_id", id);
+                              return id;
+                            })()
+                          : null,
+                      ts: Date.now(),
+                    },
+                  };
+                  // Replace with Mixpanel/GA segment in production
+                  // eslint-disable-next-line no-console
+                  console.info("[analytics]", payload);
+                }}
+                className="group flex h-14 items-center justify-between gap-3 border border-foreground bg-background px-5 text-xs tracking-[0.3em] uppercase transition-colors hover:bg-foreground hover:text-background"
+              >
+                <span className="flex items-center gap-3">
+                  <span
+                    aria-hidden
+                    className="inline-flex h-6 w-6 items-center justify-center border border-current text-[9px] tracking-[0.15em]"
+                  >
+                    AR
+                  </span>
+                  Try this on virtually
+                </span>
+                <span aria-hidden className="text-[10px] tracking-[0.25em] opacity-70 group-hover:opacity-100">
+                  Beta
+                </span>
+              </Link>
               <button
                 type="button"
                 disabled={!size}
