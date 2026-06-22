@@ -9,21 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ArComingSoonRouteImport } from './routes/ar-coming-soon'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArComingSoonRouteImport } from './routes/ar-coming-soon'
 import { Route as MenSneakersRouteImport } from './routes/men.sneakers'
 import { Route as MenPantsRouteImport } from './routes/men.pants'
 import { Route as MenSneakersMeshTrainerGreyRouteImport } from './routes/men.sneakers_.mesh-trainer-grey'
 import { Route as MenPantsSelvedgeStraightIndigoRouteImport } from './routes/men.pants_.selvedge-straight-indigo'
 
-const ArComingSoonRoute = ArComingSoonRouteImport.update({
-  id: '/ar-coming-soon',
-  path: '/ar-coming-soon',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArComingSoonRoute = ArComingSoonRouteImport.update({
+  id: '/ar-coming-soon',
+  path: '/ar-coming-soon',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MenSneakersRoute = MenSneakersRouteImport.update({
@@ -112,18 +112,18 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/ar-coming-soon': {
-      id: '/ar-coming-soon'
-      path: '/ar-coming-soon'
-      fullPath: '/ar-coming-soon'
-      preLoaderRoute: typeof ArComingSoonRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar-coming-soon': {
+      id: '/ar-coming-soon'
+      path: '/ar-coming-soon'
+      fullPath: '/ar-coming-soon'
+      preLoaderRoute: typeof ArComingSoonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/men/sneakers': {
