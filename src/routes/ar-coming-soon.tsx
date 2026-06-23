@@ -128,9 +128,9 @@ function ArComingSoon() {
           </p>
 
           <ul className="mt-8 grid gap-3 sm:grid-cols-3">
-            <Highlight>True-to-body fit preview in seconds</Highlight>
-            <Highlight>Cut down on returns — keep what fits</Highlight>
-            <Highlight>Starting with men's jeans, then expanding</Highlight>
+            <HighlightCard>True-to-body fit preview in seconds</HighlightCard>
+            <HighlightCard>Cut down on returns — keep what fits</HighlightCard>
+            <HighlightCard>Starting with men's jeans, then expanding</HighlightCard>
           </ul>
 
           {sku && (
