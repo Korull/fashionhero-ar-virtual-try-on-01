@@ -264,19 +264,6 @@ function ProductPage() {
                   Beta
                 </span>
               </Link>
-              <button
-                type="button"
-                disabled={!size}
-                className="h-14 bg-primary px-6 text-xs tracking-[0.3em] text-primary-foreground uppercase transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {size ? "Add to bag" : "Select a size"}
-              </button>
-              <button
-                type="button"
-                className="h-14 border border-border px-6 text-xs tracking-[0.3em] uppercase transition-colors hover:border-foreground"
-              >
-                Save to wishlist
-              </button>
             </div>
 
             <div className="mt-10 border-t border-border pt-6">
