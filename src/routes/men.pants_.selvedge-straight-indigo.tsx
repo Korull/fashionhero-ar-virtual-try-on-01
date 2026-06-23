@@ -260,9 +260,6 @@ function ProductPage() {
                   </span>
                   Try this on virtually
                 </span>
-                <span aria-hidden className="text-[10px] tracking-[0.25em] opacity-70 group-hover:opacity-100">
-                  Beta
-                </span>
               </Link>
             </div>
 
