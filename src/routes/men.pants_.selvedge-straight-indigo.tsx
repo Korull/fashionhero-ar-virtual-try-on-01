@@ -258,7 +258,7 @@ function ProductPage() {
                   >
                     AR
                   </span>
-                  Try this on virtually
+                  Virtually try on
                 </span>
               </Link>
             </div>
