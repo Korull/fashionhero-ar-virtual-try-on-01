@@ -127,6 +127,12 @@ function ArComingSoon() {
             No more guessing your size. No more returns.
           </p>
 
+          <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+            <Highlight>True-to-body fit preview in seconds</Highlight>
+            <Highlight>Cut down on returns — keep what fits</Highlight>
+            <Highlight>Starting with men's jeans, then expanding</Highlight>
+          </ul>
+
           {sku && (
             <div className="mt-8 border border-border bg-secondary p-4 text-sm">
               <p className="text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
@@ -140,12 +146,6 @@ function ArComingSoon() {
               </p>
             </div>
           )}
-
-          <ul className="mt-8 space-y-3 text-sm text-muted-foreground">
-            <Bullet>True-to-body fit preview in seconds</Bullet>
-            <Bullet>Cut down on returns — keep what fits</Bullet>
-            <Bullet>Starting with men's jeans, then expanding</Bullet>
-          </ul>
         </section>
 
         <section className="flex flex-col justify-center border-t border-border bg-secondary px-5 py-12 md:px-12 md:py-20 lg:border-t-0 lg:border-l">
