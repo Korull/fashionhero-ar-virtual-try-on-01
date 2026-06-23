@@ -139,7 +139,7 @@ function ArComingSoon() {
                 You came from
               </p>
               <p className="mt-2 font-serif text-lg leading-tight">
-                {sku.replace(/-/g, " ")}
+                {sku === "denim-02" ? "Selvedge Straight Indigo" : sku.replace(/-/g, " ")}
                 {size ? (
                   <span className="text-muted-foreground"> · size {size}</span>
                 ) : null}
