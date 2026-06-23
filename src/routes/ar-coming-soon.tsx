@@ -127,7 +127,7 @@ function ArComingSoon() {
             No more guessing your size. No more returns.
           </p>
 
-          <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+          <ul className="mt-8 grid gap-3">
             <HighlightCard>True-to-body fit preview in seconds</HighlightCard>
             <HighlightCard>Cut down on returns — keep what fits</HighlightCard>
             <HighlightCard>Starting with men's jeans, then expanding</HighlightCard>
