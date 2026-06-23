@@ -127,6 +127,12 @@ function ArComingSoon() {
             No more guessing your size. No more returns.
           </p>
 
+          <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+            <HighlightCard>True-to-body fit preview in seconds</HighlightCard>
+            <HighlightCard>Cut down on returns — keep what fits</HighlightCard>
+            <HighlightCard>Starting with men's jeans, then expanding</HighlightCard>
+          </ul>
+
           {sku && (
             <div className="mt-8 border border-border bg-secondary p-4 text-sm">
               <p className="text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
@@ -140,12 +146,6 @@ function ArComingSoon() {
               </p>
             </div>
           )}
-
-          <ul className="mt-8 space-y-3 text-sm text-muted-foreground">
-            <Bullet>True-to-body fit preview in seconds</Bullet>
-            <Bullet>Cut down on returns — keep what fits</Bullet>
-            <Bullet>Starting with men's jeans, then expanding</Bullet>
-          </ul>
         </section>
 
         <section className="flex flex-col justify-center border-t border-border bg-secondary px-5 py-12 md:px-12 md:py-20 lg:border-t-0 lg:border-l">
@@ -251,11 +251,16 @@ function ArComingSoon() {
   );
 }
 
-function Bullet({ children }: { children: React.ReactNode }) {
+function HighlightCard({ children }: { children: React.ReactNode }) {
   return (
-    <li className="flex gap-3">
-      <span aria-hidden className="mt-2 h-px w-4 bg-border" />
-      <span>{children}</span>
+    <li className="flex items-start gap-3 border border-foreground/15 bg-background p-4 text-sm">
+      <span
+        aria-hidden
+        className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-medium text-accent-foreground"
+      >
+        ✓
+      </span>
+      <span className="leading-snug text-foreground">{children}</span>
     </li>
   );
 }
