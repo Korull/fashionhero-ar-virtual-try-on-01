@@ -251,11 +251,16 @@ function ArComingSoon() {
   );
 }
 
-function Bullet({ children }: { children: React.ReactNode }) {
+function HighlightCard({ children }: { children: React.ReactNode }) {
   return (
-    <li className="flex gap-3">
-      <span aria-hidden className="mt-2 h-px w-4 bg-border" />
-      <span>{children}</span>
+    <li className="flex items-start gap-3 border border-foreground/15 bg-background p-4 text-sm">
+      <span
+        aria-hidden
+        className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-medium text-accent-foreground"
+      >
+        ✓
+      </span>
+      <span className="leading-snug text-foreground">{children}</span>
     </li>
   );
 }
