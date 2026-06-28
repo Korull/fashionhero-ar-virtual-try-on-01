@@ -13,8 +13,10 @@ import { Route as ArComingSoonRouteImport } from './routes/ar-coming-soon'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MenSneakersRouteImport } from './routes/men.sneakers'
 import { Route as MenPantsRouteImport } from './routes/men.pants'
+import { Route as MenEspadrillesRouteImport } from './routes/men.espadrilles'
 import { Route as MenSneakersMeshTrainerGreyRouteImport } from './routes/men.sneakers_.mesh-trainer-grey'
 import { Route as MenPantsSelvedgeStraightIndigoRouteImport } from './routes/men.pants_.selvedge-straight-indigo'
+import { Route as MenEspadrillesCanvasEspadrilleNaturalRouteImport } from './routes/men.espadrilles_.canvas-espadrille-natural'
 
 const ArComingSoonRoute = ArComingSoonRouteImport.update({
   id: '/ar-coming-soon',
@@ -36,6 +38,11 @@ const MenPantsRoute = MenPantsRouteImport.update({
   path: '/men/pants',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MenEspadrillesRoute = MenEspadrillesRouteImport.update({
+  id: '/men/espadrilles',
+  path: '/men/espadrilles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MenSneakersMeshTrainerGreyRoute =
   MenSneakersMeshTrainerGreyRouteImport.update({
     id: '/men/sneakers_/mesh-trainer-grey',
@@ -48,20 +55,30 @@ const MenPantsSelvedgeStraightIndigoRoute =
     path: '/men/pants/selvedge-straight-indigo',
     getParentRoute: () => rootRouteImport,
   } as any)
+const MenEspadrillesCanvasEspadrilleNaturalRoute =
+  MenEspadrillesCanvasEspadrilleNaturalRouteImport.update({
+    id: '/men/espadrilles_/canvas-espadrille-natural',
+    path: '/men/espadrilles/canvas-espadrille-natural',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ar-coming-soon': typeof ArComingSoonRoute
+  '/men/espadrilles': typeof MenEspadrillesRoute
   '/men/pants': typeof MenPantsRoute
   '/men/sneakers': typeof MenSneakersRoute
+  '/men/espadrilles/canvas-espadrille-natural': typeof MenEspadrillesCanvasEspadrilleNaturalRoute
   '/men/pants/selvedge-straight-indigo': typeof MenPantsSelvedgeStraightIndigoRoute
   '/men/sneakers/mesh-trainer-grey': typeof MenSneakersMeshTrainerGreyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ar-coming-soon': typeof ArComingSoonRoute
+  '/men/espadrilles': typeof MenEspadrillesRoute
   '/men/pants': typeof MenPantsRoute
   '/men/sneakers': typeof MenSneakersRoute
+  '/men/espadrilles/canvas-espadrille-natural': typeof MenEspadrillesCanvasEspadrilleNaturalRoute
   '/men/pants/selvedge-straight-indigo': typeof MenPantsSelvedgeStraightIndigoRoute
   '/men/sneakers/mesh-trainer-grey': typeof MenSneakersMeshTrainerGreyRoute
 }
@@ -69,8 +86,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ar-coming-soon': typeof ArComingSoonRoute
+  '/men/espadrilles': typeof MenEspadrillesRoute
   '/men/pants': typeof MenPantsRoute
   '/men/sneakers': typeof MenSneakersRoute
+  '/men/espadrilles_/canvas-espadrille-natural': typeof MenEspadrillesCanvasEspadrilleNaturalRoute
   '/men/pants_/selvedge-straight-indigo': typeof MenPantsSelvedgeStraightIndigoRoute
   '/men/sneakers_/mesh-trainer-grey': typeof MenSneakersMeshTrainerGreyRoute
 }
@@ -79,24 +98,30 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ar-coming-soon'
+    | '/men/espadrilles'
     | '/men/pants'
     | '/men/sneakers'
+    | '/men/espadrilles/canvas-espadrille-natural'
     | '/men/pants/selvedge-straight-indigo'
     | '/men/sneakers/mesh-trainer-grey'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/ar-coming-soon'
+    | '/men/espadrilles'
     | '/men/pants'
     | '/men/sneakers'
+    | '/men/espadrilles/canvas-espadrille-natural'
     | '/men/pants/selvedge-straight-indigo'
     | '/men/sneakers/mesh-trainer-grey'
   id:
     | '__root__'
     | '/'
     | '/ar-coming-soon'
+    | '/men/espadrilles'
     | '/men/pants'
     | '/men/sneakers'
+    | '/men/espadrilles_/canvas-espadrille-natural'
     | '/men/pants_/selvedge-straight-indigo'
     | '/men/sneakers_/mesh-trainer-grey'
   fileRoutesById: FileRoutesById
@@ -104,8 +129,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArComingSoonRoute: typeof ArComingSoonRoute
+  MenEspadrillesRoute: typeof MenEspadrillesRoute
   MenPantsRoute: typeof MenPantsRoute
   MenSneakersRoute: typeof MenSneakersRoute
+  MenEspadrillesCanvasEspadrilleNaturalRoute: typeof MenEspadrillesCanvasEspadrilleNaturalRoute
   MenPantsSelvedgeStraightIndigoRoute: typeof MenPantsSelvedgeStraightIndigoRoute
   MenSneakersMeshTrainerGreyRoute: typeof MenSneakersMeshTrainerGreyRoute
 }
@@ -140,6 +167,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MenPantsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/men/espadrilles': {
+      id: '/men/espadrilles'
+      path: '/men/espadrilles'
+      fullPath: '/men/espadrilles'
+      preLoaderRoute: typeof MenEspadrillesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/men/sneakers_/mesh-trainer-grey': {
       id: '/men/sneakers_/mesh-trainer-grey'
       path: '/men/sneakers/mesh-trainer-grey'
@@ -154,17 +188,37 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MenPantsSelvedgeStraightIndigoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/men/espadrilles_/canvas-espadrille-natural': {
+      id: '/men/espadrilles_/canvas-espadrille-natural'
+      path: '/men/espadrilles/canvas-espadrille-natural'
+      fullPath: '/men/espadrilles/canvas-espadrille-natural'
+      preLoaderRoute: typeof MenEspadrillesCanvasEspadrilleNaturalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArComingSoonRoute: ArComingSoonRoute,
+  MenEspadrillesRoute: MenEspadrillesRoute,
   MenPantsRoute: MenPantsRoute,
   MenSneakersRoute: MenSneakersRoute,
+  MenEspadrillesCanvasEspadrilleNaturalRoute:
+    MenEspadrillesCanvasEspadrilleNaturalRoute,
   MenPantsSelvedgeStraightIndigoRoute: MenPantsSelvedgeStraightIndigoRoute,
   MenSneakersMeshTrainerGreyRoute: MenSneakersMeshTrainerGreyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
