@@ -218,6 +218,17 @@ function ProductPage() {
               <button
                 type="button"
                 disabled={!size}
+                onClick={() =>
+                  trackAddToBag({
+                    sku: product.id,
+                    productName: product.name,
+                    brand: product.shop,
+                    category: "mens-sneakers",
+                    price: product.price,
+                    sizeSelected: size,
+                    color,
+                  })
+                }
                 className="h-14 bg-primary px-6 text-xs tracking-[0.3em] text-primary-foreground uppercase transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {size ? "Add to bag" : "Select a size"}
