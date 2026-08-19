@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { trackAddToBag } from "@/lib/track-add-to-bag";
 import sneaker6 from "@/assets/sneaker-6.jpg";
 import detail1 from "@/assets/sneaker-6-detail-1.jpg";
 import detail2 from "@/assets/sneaker-6-detail-2.jpg";
@@ -217,6 +218,17 @@ function ProductPage() {
               <button
                 type="button"
                 disabled={!size}
+                onClick={() =>
+                  trackAddToBag({
+                    sku: product.id,
+                    productName: product.name,
+                    brand: product.shop,
+                    category: "mens-sneakers",
+                    price: product.price,
+                    sizeSelected: size,
+                    color,
+                  })
+                }
                 className="h-14 bg-primary px-6 text-xs tracking-[0.3em] text-primary-foreground uppercase transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {size ? "Add to bag" : "Select a size"}
