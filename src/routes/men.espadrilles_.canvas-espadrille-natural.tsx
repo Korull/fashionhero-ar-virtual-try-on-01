@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { trackAddToBag } from "@/lib/track-add-to-bag";
 
 interface ProductColor {
   name: string;
