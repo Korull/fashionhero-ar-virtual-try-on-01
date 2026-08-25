@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { MenDropdown } from "@/components/MenDropdown";
+
 import { trackAddToBag } from "@/lib/track-add-to-bag";
 
 interface ProductColor {
@@ -91,9 +93,7 @@ function ProductPage() {
           <Link to="/" className="hover:text-accent">
             Home
           </Link>
-          <Link to="/men/espadrilles" className="hover:text-accent">
-            Men
-          </Link>
+          <MenDropdown />
         </nav>
       </header>
 

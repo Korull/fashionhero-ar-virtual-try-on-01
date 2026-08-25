@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { MenDropdown } from "@/components/MenDropdown";
+
 import { trackAddToBag } from "@/lib/track-add-to-bag";
 import sneaker6 from "@/assets/sneaker-6.jpg";
 import detail1 from "@/assets/sneaker-6-detail-1.jpg";
@@ -96,7 +98,7 @@ function ProductPage() {
         </Link>
         <nav className="hidden gap-8 text-sm tracking-wide uppercase md:flex">
           <Link to="/" className="hover:text-accent">Home</Link>
-          <Link to="/men/sneakers" className="hover:text-accent">Men</Link>
+          <MenDropdown />
         </nav>
       </header>
 

@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { MenDropdown } from "@/components/MenDropdown";
+
 
 export const Route = createFileRoute("/men/espadrilles")({
   head: () => ({
@@ -115,13 +117,7 @@ function MenEspadrilles() {
         </Link>
         <nav className="hidden gap-8 text-sm tracking-wide uppercase md:flex">
           <Link to="/" className="hover:text-accent">Home</Link>
-          <Link
-            to="/men/espadrilles"
-            activeProps={{ className: "text-accent" }}
-            className="hover:text-accent"
-          >
-            Men
-          </Link>
+          <MenDropdown />
         </nav>
       </header>
 
