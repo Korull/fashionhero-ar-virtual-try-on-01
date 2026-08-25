@@ -77,7 +77,7 @@ function Index() {
                   href="#shop"
                   className="inline-flex h-12 items-center justify-center bg-primary px-8 text-sm tracking-[0.15em] text-primary-foreground uppercase transition-opacity hover:opacity-90"
                 >
-                  Shop the edit
+                  Start shopping
                 </a>
                 <a
                   href="#lookbook"
