@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { trackAddToBag } from "@/lib/track-add-to-bag";
+
 import pants2 from "@/assets/pants-2.jpg";
 import detail1 from "@/assets/pants-2-detail-1.jpg";
 import detail2 from "@/assets/pants-2-detail-2.jpg";
@@ -210,7 +212,25 @@ function ProductPage() {
               </div>
             </fieldset>
 
-            <div className="mt-8 flex flex-col gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <button
+                type="button"
+                disabled={!size}
+                onClick={() =>
+                  trackAddToBag({
+                    sku: product.id,
+                    productName: product.name,
+                    brand: product.shop,
+                    category: "mens-jeans",
+                    price: product.price,
+                    sizeSelected: size,
+                    color,
+                  })
+                }
+                className="h-14 flex-1 bg-primary px-6 text-xs tracking-[0.3em] text-primary-foreground uppercase transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {size ? "Add to bag" : "Select a size"}
+              </button>
               <Link
                 to="/ar-coming-soon"
                 search={{
@@ -249,7 +269,7 @@ function ProductPage() {
                   // eslint-disable-next-line no-console
                   console.info("[analytics]", payload);
                 }}
-                className="group flex h-14 items-center justify-between gap-3 border border-foreground bg-background px-5 text-xs tracking-[0.3em] uppercase transition-colors hover:bg-foreground hover:text-background"
+                className="group flex h-14 flex-1 items-center justify-center gap-3 border border-foreground bg-background px-5 text-xs tracking-[0.3em] uppercase transition-colors hover:bg-foreground hover:text-background"
               >
                 <span className="flex items-center gap-3">
                   <span
