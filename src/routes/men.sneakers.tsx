@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { MenDropdown } from "@/components/MenDropdown";
+
 import sneakersHero from "@/assets/sneakers-hero.jpg";
 import sneaker1 from "@/assets/sneaker-1.jpg";
 import sneaker2 from "@/assets/sneaker-2.jpg";
@@ -199,13 +201,7 @@ function MenSneakers() {
         </Link>
         <nav className="hidden gap-8 text-sm tracking-wide uppercase md:flex">
           <Link to="/" className="hover:text-accent">Home</Link>
-          <Link
-            to="/men/sneakers"
-            activeProps={{ className: "text-accent" }}
-            className="hover:text-accent"
-          >
-            Men
-          </Link>
+          <MenDropdown />
         </nav>
       </header>
 
